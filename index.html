@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EquipShare — Rent. Share. Build.</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --primary: #2563EB;
+  --primary-dark: #1D4ED8;
+  --primary-light: #EFF6FF;
+  --secondary: #14B8A6;
+  --secondary-dark: #0F9488;
+  --secondary-light: #F0FDFA;
+  --accent: #F59E0B;
+  --accent-dark: #D97706;
+  --accent-light: #FFFBEB;
+  --bg: #F8FAFC;
+  --bg2: #F1F5F9;
+  --white: #FFFFFF;
+  --text: #1E293B;
+  --text2: #475569;
+  --text3: #94A3B8;
+  --border: #E2E8F0;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.12), 0 8px 24px rgba(0,0,0,0.06);
+  --shadow-blue: 0 8px 32px rgba(37,99,235,0.25);
+  --r-sm: 8px;
+  --r: 12px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+
+/* ════════════════════ PAGES ════════════════════ */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* ════════════════════ NAV ════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:72px;display:flex;align-items:center;
+  padding:0 48px;
+  background:rgba(255,255,255,0.9);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:var(--shadow)}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:20px;color:var(--text);
+  cursor:pointer;text-decoration:none;
+}
+.logo-mark{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:18px;font-weight:800;
+}
+.nav-links{display:flex;align-items:center;gap:4px;margin:0 auto}
+.nav-link{
+  padding:8px 16px;border-radius:8px;
+  font-size:14px;font-weight:500;color:var(--text2);
+  cursor:pointer;transition:all .2s;border:none;background:none;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+.nav-link:hover{color:var(--primary);background:var(--primary-light)}
+.nav-link.active{color:var(--primary);background:var(--primary-light);font-weight:600}
+.nav-right{display:flex;align-items:center;gap:10px}
+.btn-ghost{
+  padding:9px 20px;border:1.5px solid var(--border);border-radius:var(--r-sm);
+  background:transparent;font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:14px;font-weight:600;color:var(--text2);cursor:pointer;transition:all .2s;
+}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+.btn-nav-primary{
+  padding:9px 22px;border:none;border-radius:var(--r-sm);
+  background:var(--primary);font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:14px;font-weight:600;color:#fff;cursor:pointer;transition:all .2s;
+}
+.btn-nav-primary:hover{background:var(--primary-dark);box-shadow:var(--shadow-blue)}
+
+/* ════════════════════ HERO ════════════════════ */
+.hero{
+  padding-top:120px;min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:linear-gradient(135deg,#EFF6FF 0%,#F0FDFA 50%,#FFFBEB 100%);
+}
+.hero-blob{
+  position:absolute;border-radius:50%;filter:blur(80px);opacity:0.5;
+}
+.hero-blob-1{width:600px;height:600px;background:var(--primary);top:-200px;right:-100px;opacity:0.08}
+.hero-blob-2{width:400px;height:400px;background:var(--secondary);bottom:-100px;left:-100px;opacity:0.1}
+.hero-blob-3{width:300px;height:300px;background:var(--accent);top:30%;right:20%;opacity:0.08}
+.hero-inner{
+  max-width:1280px;margin:0 auto;padding:0 48px;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+  position:relative;z-index:1;
+}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.15);
+  padding:6px 14px;border-radius:100px;margin-bottom:28px;
+}
+.hero-pill-dot{width:6px;height:6px;border-radius:50%;background:var(--primary);animation:pulse 2s infinite}
+.hero-pill span{font-size:12px;font-weight:600;color:var(--primary);letter-spacing:0.06em;text-transform:uppercase}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.2)}}
+
+.hero h1{
+  font-family:'Fraunces',serif;font-weight:900;
+  font-size:clamp(48px,5.5vw,76px);line-height:1.0;
+  letter-spacing:-2px;color:var(--text);margin-bottom:24px;
+}
+.hero h1 .highlight{
+  color:var(--primary);position:relative;display:inline-block;
+}
+.hero h1 .highlight::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  border-radius:2px;animation:underlineGrow 1s .5s both;
+}
+@keyframes underlineGrow{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1)}}
+.hero h1 .teal{color:var(--secondary)}
+.hero-desc{font-size:18px;color:var(--text2);line-height:1.75;font-weight:400;max-width:480px;margin-bottom:40px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
+.btn-hero{
+  padding:16px 36px;border:none;border-radius:var(--r);
+  background:var(--primary);font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:16px;font-weight:700;color:#fff;cursor:pointer;
+  transition:all .3s;display:flex;align-items:center;gap:10px;
+  box-shadow:0 4px 20px rgba(37,99,235,0.3);
+}
+.btn-hero:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 8px 32px rgba(37,99,235,0.35)}
+.btn-hero-ghost{
+  padding:16px 36px;border:2px solid var(--border);border-radius:var(--r);
+  background:#fff;font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:16px;font-weight:700;color:var(--text);cursor:pointer;transition:all .3s;
+  display:flex;align-items:center;gap:10px;
+}
+.btn-hero-ghost:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px)}
+.hero-trust{display:flex;align-items:center;gap:16px}
+.trust-avatars{display:flex}
+.trust-avatar{
+  width:36px;height:36px;border-radius:50%;border:2px solid #fff;
+  margin-left:-10px;display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:#fff;
+}
+.trust-avatar:first-child{margin-left:0}
+.av-a{background:linear-gradient(135deg,#2563EB,#14B8A6)}
+.av-b{background:linear-gradient(135deg,#F59E0B,#EF4444)}
+.av-c{background:linear-gradient(135deg,#8B5CF6,#EC4899)}
+.av-d{background:linear-gradient(135deg,#14B8A6,#2563EB)}
+.trust-text{font-size:14px;font-weight:500;color:var(--text2)}
+.trust-text strong{color:var(--text);font-weight:700}
+
+/* Hero Visual */
+.hero-visual{position:relative;height:580px}
+.hv-main{
+  position:absolute;top:0;right:0;width:340px;
+  background:#fff;border-radius:var(--r-xl);border:1px solid var(--border);
+  overflow:hidden;box-shadow:var(--shadow-lg);
+  animation:floatA 5s ease-in-out infinite;
+}
+@keyframes floatA{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-12px) rotate(.3deg)}}
+@keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(14px)}}
+@keyframes floatC{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes floatD{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(-.5deg)}}
+
+.hv-img{
+  height:200px;display:flex;align-items:center;justify-content:center;font-size:64px;
+  background:linear-gradient(135deg,#DBEAFE,#CFFAFE);position:relative;
+}
+.hv-badge-new{
+  position:absolute;top:14px;left:14px;
+  background:var(--accent);color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 10px;border-radius:100px;
+}
+.hv-wishlist{
+  position:absolute;top:14px;right:14px;
+  width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);
+  border:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.hv-wishlist:hover{background:#fff;transform:scale(1.1)}
+.hv-body{padding:18px 20px 20px}
+.hv-cat{
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--secondary);background:var(--secondary-light);
+  padding:3px 8px;border-radius:6px;display:inline-block;margin-bottom:8px;
+}
+.hv-name{font-family:'Fraunces',serif;font-weight:700;font-size:17px;color:var(--text);margin-bottom:4px}
+.hv-loc{font-size:13px;color:var(--text3);margin-bottom:12px;display:flex;align-items:center;gap:4px}
+.hv-footer{display:flex;align-items:center;justify-content:space-between}
+.hv-price{font-family:'Fraunces',serif;font-weight:700;font-size:24px;color:var(--text)}
+.hv-price sub{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:400;color:var(--text3);vertical-align:baseline}
+.hv-rent{
+  padding:9px 18px;background:var(--primary);border:none;border-radius:var(--r-sm);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;color:#fff;
+  cursor:pointer;transition:all .2s;
+}
+.hv-rent:hover{background:var(--primary-dark)}
+
+.hv-booking{
+  position:absolute;bottom:20px;left:0;width:280px;
+  background:#fff;border-radius:var(--r-lg);border:1px solid var(--border);
+  padding:20px;box-shadow:var(--shadow-lg);
+  animation:floatB 4.5s ease-in-out infinite;
+}
+.booking-head{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.booking-dot{width:8px;height:8px;border-radius:50%;background:#22C55E}
+.booking-title{font-weight:700;font-size:14px;color:var(--text)}
+.booking-dates{display:flex;gap:8px;margin-bottom:14px}
+.booking-date{
+  flex:1;background:var(--bg);border:1px solid var(--border);
+  border-radius:var(--r-sm);padding:8px 10px;
+}
+.booking-date-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);font-weight:600}
+.booking-date-val{font-size:13px;font-weight:600;color:var(--text);margin-top:2px}
+.booking-total{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border)}
+.booking-total-lbl{font-size:13px;color:var(--text2)}
+.booking-total-amt{font-family:'Fraunces',serif;font-weight:700;font-size:22px;color:var(--primary)}
+
+.hv-stat{
+  position:absolute;top:180px;left:30px;
+  background:var(--primary);border-radius:var(--r-lg);padding:16px 20px;
+  box-shadow:0 12px 40px rgba(37,99,235,0.35);
+  animation:floatC 3.8s ease-in-out infinite;
+}
+.hv-stat-num{font-family:'Fraunces',serif;font-weight:900;font-size:28px;color:#fff}
+.hv-stat-lbl{font-size:11px;color:rgba(255,255,255,.65);margin-top:2px}
+
+.hv-review{
+  position:absolute;top:60px;left:20px;
+  background:#fff;border-radius:var(--r-lg);padding:14px 16px;
+  border:1px solid var(--border);box-shadow:var(--shadow);
+  animation:floatD 5.2s ease-in-out infinite;width:200px;
+}
+.hv-review-stars{color:var(--accent);font-size:13px;margin-bottom:4px}
+.hv-review-text{font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:10px}
+.hv-review-author{display:flex;align-items:center;gap:8px}
+.hv-review-av{
+  width:26px;height:26px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  font-size:11px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;
+}
+.hv-review-name{font-size:11px;font-weight:600;color:var(--text)}
+
+/* ════════════════════ SEARCH BAR ════════════════════ */
+.search-strip{
+  background:var(--text);padding:48px;
+}
+.search-strip-inner{max-width:1280px;margin:0 auto}
+.search-lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:16px;font-weight:600}
+.search-bar{
+  display:flex;background:#fff;border-radius:var(--r-lg);overflow:hidden;
+  box-shadow:0 24px 80px rgba(0,0,0,.4);
+}
+.sf{flex:1;padding:16px 22px;border-right:1px solid var(--border);cursor:pointer;transition:background .15s}
+.sf:hover{background:var(--bg)}
+.sf:last-of-type{border-right:none}
+.sf-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--text3);font-weight:700}
+.sf-val{font-size:15px;font-weight:600;color:var(--text);margin-top:3px}
+.sf-val.ph{color:var(--text3);font-weight:400}
+.search-submit{
+  padding:0 40px;background:var(--primary);border:none;cursor:pointer;
+  display:flex;align-items:center;gap:10px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;color:#fff;
+  transition:background .2s;
+}
+.search-submit:hover{background:var(--primary-dark)}
+
+/* ════════════════════ SECTIONS ════════════════════ */
+.container{max-width:1280px;margin:0 auto;padding:0 48px}
+.sec{padding:96px 0}
+.sec-alt{background:var(--bg2)}
+.sec-dark{background:var(--text)}
+.sec-eyebrow{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--primary);margin-bottom:12px;
+}
+.sec-eyebrow::before{content:'';width:20px;height:2px;background:var(--primary);border-radius:1px}
+.sec-title{
+  font-family:'Fraunces',serif;font-weight:900;
+  font-size:clamp(32px,3.5vw,48px);letter-spacing:-1.5px;color:var(--text);
+  line-height:1.1;
+}
+.sec-dark .sec-title{color:#fff}
+.sec-dark .sec-eyebrow{color:var(--accent)}
+.sec-dark .sec-eyebrow::before{background:var(--accent)}
+.sec-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:52px}
+.sec-link{
+  font-size:14px;font-weight:600;color:var(--primary);
+  text-decoration:none;display:flex;align-items:center;gap:6px;
+  padding-bottom:2px;border-bottom:1px solid transparent;
+  transition:border-color .2s;cursor:pointer;
+}
+.sec-link:hover{border-color:var(--primary)}
+
+/* ════════════════════ CATEGORIES ════════════════════ */
+.cats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cat-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:28px 24px 24px;cursor:pointer;transition:all .3s;
+  display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;
+}
+.cat-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--primary-light),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.cat-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--primary)}
+.cat-card:hover::before{opacity:1}
+.cat-icon-wrap{
+  width:56px;height:56px;border-radius:14px;
+  background:var(--primary-light);
+  display:flex;align-items:center;justify-content:center;font-size:26px;
+  transition:transform .3s;position:relative;z-index:1;
+}
+.cat-card:hover .cat-icon-wrap{transform:scale(1.1) rotate(-5deg)}
+.cat-card:nth-child(2) .cat-icon-wrap{background:var(--secondary-light)}
+.cat-card:nth-child(3) .cat-icon-wrap{background:#FFF7ED}
+.cat-card:nth-child(4) .cat-icon-wrap{background:#F5F3FF}
+.cat-card:nth-child(5) .cat-icon-wrap{background:#FFF1F2}
+.cat-card:nth-child(6) .cat-icon-wrap{background:#ECFDF5}
+.cat-card:nth-child(7) .cat-icon-wrap{background:var(--accent-light)}
+.cat-card:nth-child(8) .cat-icon-wrap{background:#EFF6FF}
+.cat-name{font-family:'Fraunces',serif;font-weight:700;font-size:16px;color:var(--text);position:relative;z-index:1}
+.cat-count{font-size:12px;color:var(--text3);position:relative;z-index:1}
+.cat-arrow{
+  margin-top:auto;font-size:16px;color:var(--primary);
+  opacity:0;transform:translateX(-8px);transition:all .3s;
+  position:relative;z-index:1;
+}
+.cat-card:hover .cat-arrow{opacity:1;transform:translateX(0)}
+
+/* ════════════════════ LISTING CARDS ════════════════════ */
+.listings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.eq-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);
+  overflow:hidden;cursor:pointer;transition:all .3s;
+}
+.eq-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
+.eq-img{
+  height:210px;display:flex;align-items:center;justify-content:center;
+  font-size:60px;position:relative;overflow:hidden;
+}
+.eq-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 60%,rgba(0,0,0,.15) 100%);
+}
+.gi-1{background:linear-gradient(135deg,#DBEAFE 0%,#BFDBFE 100%)}
+.gi-2{background:linear-gradient(135deg,#CCFBF1 0%,#99F6E4 100%)}
+.gi-3{background:linear-gradient(135deg,#FEF3C7 0%,#FDE68A 100%)}
+.gi-4{background:linear-gradient(135deg,#EDE9FE 0%,#DDD6FE 100%)}
+.gi-5{background:linear-gradient(135deg,#FCE7F3 0%,#FBCFE8 100%)}
+.gi-6{background:linear-gradient(135deg,#D1FAE5 0%,#A7F3D0 100%)}
+.gi-7{background:linear-gradient(135deg,#FEF9C3 0%,#FEF08A 100%)}
+.gi-8{background:linear-gradient(135deg,#DBEAFE 0%,#C7D2FE 100%)}
+.eq-badge{
+  position:absolute;top:14px;left:14px;z-index:1;
+  font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;
+  padding:4px 10px;border-radius:100px;
+}
+.badge-hot{background:var(--accent);color:#fff}
+.badge-new{background:var(--secondary);color:#fff}
+.badge-top{background:var(--primary);color:#fff}
+.eq-wish{
+  position:absolute;top:14px;right:14px;z-index:1;
+  width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);
+  border:none;cursor:pointer;font-size:15px;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;
+}
+.eq-wish:hover{transform:scale(1.15)}
+.eq-body{padding:18px 20px 20px}
+.eq-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.eq-cat{
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;
+  padding:3px 8px;border-radius:6px;
+}
+.ec-blue{color:var(--primary);background:var(--primary-light)}
+.ec-teal{color:var(--secondary-dark);background:var(--secondary-light)}
+.ec-amber{color:var(--accent-dark);background:var(--accent-light)}
+.eq-rating{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--text)}
+.eq-rating .s{color:var(--accent)}
+.eq-name{font-family:'Fraunces',serif;font-weight:700;font-size:17px;color:var(--text);margin-bottom:4px}
+.eq-loc{font-size:13px;color:var(--text3);display:flex;align-items:center;gap:4px;margin-bottom:14px}
+.eq-footer{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--border)}
+.eq-price{font-family:'Fraunces',serif;font-weight:700;font-size:24px;color:var(--text)}
+.eq-price sub{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:400;color:var(--text3);vertical-align:baseline}
+.btn-rent{
+  padding:9px 18px;background:var(--primary);border:none;border-radius:var(--r-sm);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;color:#fff;
+  cursor:pointer;transition:all .2s;
+}
+.btn-rent:hover{background:var(--primary-dark)}
+
+/* ════════════════════ HOW IT WORKS ════════════════════ */
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06)}
+.step{
+  padding:52px 44px;background:var(--text);
+  position:relative;overflow:hidden;transition:background .3s;
+}
+.step:hover{background:#253348}
+.step-bg-num{
+  font-family:'Fraunces',serif;font-size:120px;font-weight:900;
+  color:rgba(255,255,255,.04);position:absolute;right:20px;bottom:-10px;
+  line-height:1;pointer-events:none;
+}
+.step-num{
+  width:40px;height:40px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:rgba(255,255,255,.5);
+  margin-bottom:24px;
+}
+.step-icon{font-size:40px;margin-bottom:20px}
+.step-title{font-family:'Fraunces',serif;font-weight:700;font-size:22px;color:#fff;margin-bottom:12px}
+.step-desc{font-size:14px;color:rgba(255,255,255,.5);line-height:1.75;font-weight:300}
+
+/* ════════════════════ OWNER SECTION ════════════════════ */
+.owner-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.owner-viz{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r-xl);padding:36px;
+  position:relative;overflow:hidden;
+}
+.owner-viz::after{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:200px;height:200px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  opacity:.08;
+}
+.earn-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 24px;background:#fff;border-radius:var(--r);
+  border:1px solid var(--border);margin-bottom:14px;
+}
+.earn-lbl{font-size:13px;color:var(--text2)}
+.earn-val{font-family:'Fraunces',serif;font-weight:700;font-size:28px;color:var(--text)}
+.earn-trend{
+  display:flex;align-items:center;gap:4px;
+  font-size:12px;font-weight:600;color:#22C55E;
+  background:#DCFCE7;padding:3px 8px;border-radius:100px;
+}
+.bar-wrap{height:5px;background:var(--border);border-radius:3px;margin-top:14px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--primary),var(--secondary))}
+.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.mini-stat{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:18px 20px}
+.ms-val{font-family:'Fraunces',serif;font-weight:700;font-size:24px;color:var(--text)}
+.ms-lbl{font-size:12px;color:var(--text3);margin-top:2px}
+.ms-icon{font-size:20px;margin-bottom:6px}
+.perks{display:flex;flex-direction:column;gap:16px;margin:32px 0}
+.perk{display:flex;align-items:flex-start;gap:14px}
+.perk-ic{
+  width:40px;height:40px;border-radius:var(--r-sm);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.perk-ic.blue{background:var(--primary-light)}
+.perk-ic.teal{background:var(--secondary-light)}
+.perk-ic.amber{background:var(--accent-light)}
+.perk-text strong{display:block;font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px}
+.perk-text span{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* ════════════════════ REVIEWS ════════════════════ */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rev-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:28px;transition:all .3s;
+}
+.rev-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--primary)}
+.rev-stars{color:var(--accent);font-size:15px;margin-bottom:14px}
+.rev-text{font-size:15px;color:var(--text2);line-height:1.75;font-style:italic;margin-bottom:20px;font-weight:300}
+.rev-author{display:flex;align-items:center;gap:12px}
+.rev-av{
+  width:44px;height:44px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;
+  font-family:'Fraunces',serif;
+}
+.ra-1{background:linear-gradient(135deg,var(--primary),var(--secondary))}
+.ra-2{background:linear-gradient(135deg,var(--secondary),var(--accent))}
+.ra-3{background:linear-gradient(135deg,var(--accent),#EF4444)}
+.rev-name{font-weight:700;font-size:14px;color:var(--text)}
+.rev-role{font-size:12px;color:var(--text3);margin-top:1px}
+
+/* ════════════════════ STATS BAR ════════════════════ */
+.stats-bar{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  padding:56px 0;
+}
+.stats-inner{max-width:1280px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.stat-it{text-align:center}
+.stat-num{font-family:'Fraunces',serif;font-weight:900;font-size:44px;color:#fff;letter-spacing:-2px}
+.stat-lbl{font-size:14px;color:rgba(255,255,255,.65);margin-top:4px;font-weight:500}
+
+/* ════════════════════ FOOTER ════════════════════ */
+footer{background:var(--text);padding:80px 0 40px}
+.footer-inner{max-width:1280px;margin:0 auto;padding:0 48px}
+.footer-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:64px;margin-bottom:64px}
+.footer-brand p{font-size:14px;color:rgba(255,255,255,.4);line-height:1.8;font-weight:300;max-width:300px;margin-top:16px}
+.footer-newsletter{
+  margin-top:24px;display:flex;gap:8px;
+}
+.fn-input{
+  flex:1;padding:10px 14px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);border-radius:var(--r-sm);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;color:#fff;
+  outline:none;
+}
+.fn-input::placeholder{color:rgba(255,255,255,.3)}
+.fn-btn{
+  padding:10px 18px;background:var(--primary);border:none;border-radius:var(--r-sm);
+  font-size:13px;font-weight:700;color:#fff;cursor:pointer;white-space:nowrap;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+.footer-col h4{font-weight:700;font-size:14px;color:#fff;margin-bottom:20px;letter-spacing:.02em}
+.footer-col a{
+  display:block;font-size:13px;color:rgba(255,255,255,.4);
+  text-decoration:none;margin-bottom:10px;transition:color .2s;font-weight:400;cursor:pointer;
+}
+.footer-col a:hover{color:rgba(255,255,255,.8)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:32px;border-top:1px solid rgba(255,255,255,.07)}
+.footer-copy{font-size:13px;color:rgba(255,255,255,.3)}
+.footer-socials{display:flex;gap:8px}
+.soc{
+  width:36px;height:36px;border-radius:var(--r-sm);
+  border:1px solid rgba(255,255,255,.1);background:transparent;
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.4);font-size:14px;cursor:pointer;transition:all .2s;
+}
+.soc:hover{border-color:rgba(255,255,255,.3);color:#fff}
+
+/* ════════════════════ BUTTONS ════════════════════ */
+.btn-primary{
+  padding:12px 28px;border:none;border-radius:var(--r-sm);
+  background:var(--primary);font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:14px;font-weight:700;color:#fff;cursor:pointer;transition:all .2s;
+}
+.btn-primary:hover{background:var(--primary-dark);box-shadow:var(--shadow-blue)}
+.btn-teal{
+  padding:12px 28px;border:none;border-radius:var(--r-sm);
+  background:var(--secondary);font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:14px;font-weight:700;color:#fff;cursor:pointer;transition:all .2s;
+}
+.btn-teal:hover{background:var(--secondary-dark)}
+.btn-outline{
+  padding:12px 28px;border:1.5px solid var(--border);border-radius:var(--r-sm);
+  background:#fff;font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:14px;font-weight:700;color:var(--text);cursor:pointer;transition:all .2s;
+}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary)}
+
+/* ════════════════════ MARKETPLACE PAGE ════════════════════ */
+.marketplace-layout{display:grid;grid-template-columns:280px 1fr;gap:32px;padding-top:40px}
+.filters-panel{
+  background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:28px;height:fit-content;position:sticky;top:88px;
+}
+.filter-title{font-family:'Fraunces',serif;font-weight:700;font-size:18px;color:var(--text);margin-bottom:24px}
+.filter-sec{margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--border)}
+.filter-sec:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.filter-sec-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:14px}
+.filter-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  padding:6px 14px;border-radius:100px;border:1px solid var(--border);
+  font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;transition:all .2s;background:#fff;
+}
+.chip.selected,.chip:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-light)}
+.price-range{display:flex;gap:10px;align-items:center}
+.price-input{
+  flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:var(--r-sm);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;color:var(--text);outline:none;
+}
+.price-input:focus{border-color:var(--primary)}
+.range-sep{font-size:14px;color:var(--text3)}
+.filter-check{display:flex;flex-direction:column;gap:10px}
+.check-item{display:flex;align-items:center;gap:10px;cursor:pointer}
+.check-box{
+  width:18px;height:18px;border-radius:4px;border:1.5px solid var(--border);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  transition:all .2s;font-size:11px;color:transparent;
+}
+.check-item:hover .check-box,.check-box.checked{border-color:var(--primary);background:var(--primary);color:#fff}
+.check-lbl{font-size:13px;color:var(--text2)}
+.mkt-header{
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;
+}
+.mkt-count{font-size:14px;color:var(--text3)}
+.mkt-count span{font-weight:700;color:var(--text)}
+.mkt-sort{
+  display:flex;align-items:center;gap:10px;
+}
+.sort-select{
+  padding:8px 14px;border:1px solid var(--border);border-radius:var(--r-sm);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;color:var(--text);
+  background:#fff;cursor:pointer;outline:none;
+}
+.mkt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+/* ════════════════════ EQUIPMENT DETAIL PAGE ════════════════════ */
+.detail-layout{display:grid;grid-template-columns:1fr 400px;gap:48px;padding-top:32px}
+.detail-imgs{margin-bottom:28px}
+.detail-main-img{
+  height:380px;background:linear-gradient(135deg,#DBEAFE,#CFFAFE);
+  border-radius:var(--r-xl);display:flex;align-items:center;justify-content:center;
+  font-size:100px;margin-bottom:12px;border:1px solid var(--border);
+}
+.detail-thumb-row{display:flex;gap:10px}
+.detail-thumb{
+  width:90px;height:70px;border-radius:var(--r-sm);border:2px solid var(--border);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:24px;
+  transition:border-color .2s;
+}
+.detail-thumb.active,.detail-thumb:hover{border-color:var(--primary)}
+.detail-thumb.t2{background:linear-gradient(135deg,#DBEAFE,#BFDBFE)}
+.detail-thumb.t3{background:linear-gradient(135deg,#CCFBF1,#99F6E4)}
+.detail-thumb.t4{background:linear-gradient(135deg,#FEF3C7,#FDE68A)}
+.detail-info{}
+.detail-tags{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.detail-h1{font-family:'Fraunces',serif;font-weight:900;font-size:32px;color:var(--text);margin-bottom:8px}
+.detail-meta{display:flex;align-items:center;gap:16px;font-size:14px;color:var(--text3);margin-bottom:24px;flex-wrap:wrap}
+.detail-meta span{display:flex;align-items:center;gap:4px}
+.detail-meta strong{color:var(--text);font-weight:600}
+.detail-desc{font-size:15px;color:var(--text2);line-height:1.8;margin-bottom:28px}
+.detail-features{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:32px}
+.det-feat{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text2)}
+.det-feat-ic{color:var(--secondary);font-size:15px}
+.detail-owner{
+  display:flex;align-items:center;gap:14px;padding:20px;
+  background:var(--bg2);border-radius:var(--r);margin-bottom:24px;
+}
+.owner-av{
+  width:50px;height:50px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;
+  font-family:'Fraunces',serif;
+}
+.owner-name{font-weight:700;font-size:15px;color:var(--text)}
+.owner-stats{font-size:13px;color:var(--text3)}
+.booking-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--r-xl);
+  padding:28px;position:sticky;top:88px;box-shadow:var(--shadow-lg);
+  height:fit-content;
+}
+.bc-price{font-family:'Fraunces',serif;font-weight:900;font-size:36px;color:var(--text);margin-bottom:4px}
+.bc-price sub{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:400;color:var(--text3);vertical-align:baseline}
+.bc-rating{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--text2);margin-bottom:24px}
+.bc-date-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:14px;border:1px solid var(--border)}
+.bc-date-field{padding:12px 14px;background:#fff;cursor:pointer;transition:background .15s}
+.bc-date-field:hover{background:var(--bg)}
+.bc-date-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);font-weight:700}
+.bc-date-val{font-size:14px;font-weight:600;color:var(--text);margin-top:3px}
+.bc-summary{padding:16px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:16px}
+.bc-row{display:flex;justify-content:space-between;font-size:14px;color:var(--text2);margin-bottom:8px}
+.bc-row:last-child{margin-bottom:0}
+.bc-total-row{display:flex;justify-content:space-between;font-size:16px;font-weight:700;color:var(--text);margin-bottom:20px}
+.bc-book-btn{
+  width:100%;padding:16px;background:var(--primary);border:none;border-radius:var(--r);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:700;color:#fff;
+  cursor:pointer;transition:all .3s;margin-bottom:12px;
+}
+.bc-book-btn:hover{background:var(--primary-dark);box-shadow:var(--shadow-blue)}
+.bc-msg-btn{
+  width:100%;padding:14px;border:1.5px solid var(--border);border-radius:var(--r);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:600;color:var(--text);
+  background:#fff;cursor:pointer;transition:all .2s;
+}
+.bc-msg-btn:hover{border-color:var(--primary);color:var(--primary)}
+.bc-guarantee{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text3);text-align:center;justify-content:center;margin-top:14px}
+
+/* ════════════════════ DASHBOARD PAGE ════════════════════ */
+.dashboard-layout{display:grid;grid-template-columns:260px 1fr;gap:32px;padding-top:40px}
+.sidebar{
+  background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:24px;height:fit-content;position:sticky;top:88px;
+}
+.sb-profile{text-align:center;padding-bottom:20px;border-bottom:1px solid var(--border);margin-bottom:20px}
+.sb-avatar{
+  width:72px;height:72px;border-radius:50%;margin:0 auto 12px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;font-weight:800;color:#fff;font-family:'Fraunces',serif;
+}
+.sb-name{font-weight:700;font-size:16px;color:var(--text)}
+.sb-role{font-size:12px;color:var(--text3);margin-top:2px}
+.sb-badge{
+  display:inline-flex;align-items:center;gap:4px;margin-top:8px;
+  background:var(--primary-light);color:var(--primary);
+  font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;
+}
+.sb-nav{display:flex;flex-direction:column;gap:4px}
+.sb-item{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;
+  border-radius:var(--r-sm);cursor:pointer;transition:all .2s;
+  font-size:14px;font-weight:500;color:var(--text2);
+}
+.sb-item:hover,.sb-item.active{background:var(--primary-light);color:var(--primary)}
+.sb-item.active{font-weight:600}
+.sb-item-ic{font-size:18px;width:20px;text-align:center}
+.dash-content{}
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+.ds-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:22px 24px;
+}
+.ds-icon-wrap{
+  width:44px;height:44px;border-radius:var(--r-sm);margin-bottom:14px;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.ds-blue{background:var(--primary-light)}
+.ds-teal{background:var(--secondary-light)}
+.ds-amber{background:var(--accent-light)}
+.ds-green{background:#DCFCE7}
+.ds-val{font-family:'Fraunces',serif;font-weight:700;font-size:28px;color:var(--text);margin-bottom:2px}
+.ds-lbl{font-size:12px;color:var(--text3)}
+.ds-trend{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:600;margin-top:6px}
+.trend-up{color:#22C55E}
+.trend-dn{color:#EF4444}
+.dash-grid{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-bottom:24px}
+.dash-card{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);padding:24px}
+.dash-card-title{font-weight:700;font-size:16px;color:var(--text);margin-bottom:20px;display:flex;justify-content:space-between;align-items:center}
+.dash-card-title a{font-size:13px;font-weight:500;color:var(--primary);cursor:pointer}
+.booking-list{display:flex;flex-direction:column;gap:14px}
+.booking-item{
+  display:flex;align-items:center;gap:14px;padding:14px;
+  border:1px solid var(--border);border-radius:var(--r);
+  transition:border-color .2s;cursor:pointer;
+}
+.booking-item:hover{border-color:var(--primary)}
+.booking-eq-img{
+  width:56px;height:50px;border-radius:var(--r-sm);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+}
+.booking-eq-img.b1{background:linear-gradient(135deg,#DBEAFE,#BFDBFE)}
+.booking-eq-img.b2{background:linear-gradient(135deg,#CCFBF1,#99F6E4)}
+.booking-eq-img.b3{background:linear-gradient(135deg,#FEF3C7,#FDE68A)}
+.booking-info{flex:1}
+.booking-eq-name{font-weight:600;font-size:14px;color:var(--text)}
+.booking-dates{font-size:12px;color:var(--text3);margin-top:2px}
+.booking-status{
+  padding:4px 10px;border-radius:100px;font-size:11px;font-weight:700;
+}
+.bs-active{background:#DCFCE7;color:#16A34A}
+.bs-pending{background:var(--accent-light);color:var(--accent-dark)}
+.bs-completed{background:var(--primary-light);color:var(--primary)}
+.booking-amount{font-family:'Fraunces',serif;font-weight:700;font-size:16px;color:var(--text);margin-left:auto;padding-left:14px}
+.eq-mini-list{display:flex;flex-direction:column;gap:12px}
+.eq-mini-item{
+  display:flex;align-items:center;gap:12px;padding:12px;
+  border:1px solid var(--border);border-radius:var(--r-sm);cursor:pointer;
+  transition:all .2s;
+}
+.eq-mini-item:hover{border-color:var(--primary);background:var(--primary-light)}
+.eq-mini-img{
+  width:44px;height:44px;border-radius:var(--r-sm);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.em1{background:linear-gradient(135deg,#DBEAFE,#BFDBFE)}
+.em2{background:linear-gradient(135deg,#CCFBF1,#99F6E4)}
+.em3{background:linear-gradient(135deg,#FEF3C7,#FDE68A)}
+.eq-mini-name{font-size:13px;font-weight:600;color:var(--text)}
+.eq-mini-price{font-size:12px;color:var(--text3)}
+.eq-mini-status{
+  margin-left:auto;padding:3px 8px;border-radius:100px;font-size:11px;font-weight:600;
+}
+.ems-listed{background:var(--secondary-light);color:var(--secondary-dark)}
+
+/* ════════════════════ AUTH PAGE ════════════════════ */
+.auth-wrap{
+  min-height:100vh;display:grid;grid-template-columns:1fr 1fr;
+}
+.auth-visual{
+  background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:64px;position:relative;overflow:hidden;
+}
+.auth-visual::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.auth-visual-content{position:relative;z-index:1;text-align:center;color:#fff}
+.auth-visual h2{font-family:'Fraunces',serif;font-weight:900;font-size:40px;color:#fff;margin-bottom:16px;line-height:1.1}
+.auth-visual p{font-size:16px;color:rgba(255,255,255,.7);line-height:1.7;font-weight:300;max-width:340px}
+.auth-visual-icon{font-size:80px;margin-bottom:32px;display:block}
+.auth-visual-stats{display:flex;gap:32px;margin-top:40px;justify-content:center}
+.av-stat{text-align:center}
+.av-stat-num{font-family:'Fraunces',serif;font-weight:900;font-size:28px;color:#fff}
+.av-stat-lbl{font-size:13px;color:rgba(255,255,255,.6);margin-top:2px}
+
+.auth-form-side{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:64px 80px;background:#fff;
+}
+.auth-logo{margin-bottom:40px}
+.auth-h1{font-family:'Fraunces',serif;font-weight:900;font-size:32px;color:var(--text);margin-bottom:8px}
+.auth-sub{font-size:15px;color:var(--text2);margin-bottom:36px}
+.form-group{margin-bottom:20px}
+.form-lbl{font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px;display:block}
+.form-input{
+  width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:var(--r-sm);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;color:var(--text);
+  background:#fff;outline:none;transition:border-color .2s;
+}
+.form-input:focus{border-color:var(--primary)}
+.form-input::placeholder{color:var(--text3)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-check{display:flex;align-items:flex-start;gap:10px;margin-bottom:24px}
+.form-check-box{
+  width:18px;height:18px;border-radius:4px;border:1.5px solid var(--border);
+  flex-shrink:0;margin-top:1px;cursor:pointer;
+}
+.form-check-lbl{font-size:13px;color:var(--text2)}
+.form-check-lbl a{color:var(--primary);font-weight:600}
+.form-submit{
+  width:100%;padding:14px;background:var(--primary);border:none;border-radius:var(--r);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:700;color:#fff;
+  cursor:pointer;transition:all .3s;margin-bottom:16px;
+}
+.form-submit:hover{background:var(--primary-dark);box-shadow:var(--shadow-blue)}
+.form-divider{display:flex;align-items:center;gap:12px;margin:20px 0;font-size:13px;color:var(--text3)}
+.form-divider::before,.form-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.social-logins{display:flex;gap:12px;margin-bottom:24px}
+.social-login-btn{
+  flex:1;padding:11px;border:1.5px solid var(--border);border-radius:var(--r-sm);
+  background:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;
+  color:var(--text);cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.social-login-btn:hover{border-color:var(--primary);color:var(--primary)}
+.auth-switch{font-size:14px;color:var(--text2);text-align:center}
+.auth-switch a{color:var(--primary);font-weight:700;cursor:pointer}
+.role-selector{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.role-btn{
+  padding:16px;border:2px solid var(--border);border-radius:var(--r);
+  background:#fff;cursor:pointer;transition:all .2s;text-align:center;
+}
+.role-btn:hover,.role-btn.selected{border-color:var(--primary);background:var(--primary-light)}
+.role-icon{font-size:28px;margin-bottom:8px}
+.role-label{font-size:14px;font-weight:700;color:var(--text)}
+.role-sub{font-size:12px;color:var(--text3);margin-top:2px}
+
+/* ════════════════════ HOW IT WORKS PAGE ════════════════════ */
+.hiw-hero{
+  padding:120px 0 80px;background:linear-gradient(135deg,var(--primary-light),var(--secondary-light));
+  text-align:center;
+}
+.hiw-steps-full{padding:80px 0;background:#fff}
+.hiw-step-big{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+  margin-bottom:80px;
+}
+.hiw-step-big:last-child{margin-bottom:0}
+.hiw-step-big.reverse{direction:rtl}
+.hiw-step-big.reverse > *{direction:ltr}
+.hiw-step-visual{
+  height:320px;border-radius:var(--r-xl);
+  display:flex;align-items:center;justify-content:center;font-size:100px;
+}
+.hsv1{background:linear-gradient(135deg,var(--primary-light),#DBEAFE)}
+.hsv2{background:linear-gradient(135deg,var(--secondary-light),#CCFBF1)}
+.hsv3{background:linear-gradient(135deg,var(--accent-light),#FEF3C7)}
+.hiw-step-num{
+  font-family:'Fraunces',serif;font-size:64px;font-weight:900;
+  color:var(--primary);opacity:.15;line-height:1;margin-bottom:0;
+}
+.hiw-step-title{font-family:'Fraunces',serif;font-weight:900;font-size:28px;color:var(--text);margin-bottom:12px}
+.hiw-step-desc{font-size:15px;color:var(--text2);line-height:1.8;font-weight:300}
+
+/* ════════════════════ ANIMATIONS ════════════════════ */
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-up-d1{transition-delay:.1s}
+.fade-up-d2{transition-delay:.2s}
+.fade-up-d3{transition-delay:.3s}
+.fade-up-d4{transition-delay:.4s}
+
+/* ════════════════════ NOTIFICATION ════════════════════ */
+.toast{
+  position:fixed;bottom:32px;right:32px;z-index:9999;
+  background:var(--text);color:#fff;padding:14px 20px;border-radius:var(--r);
+  font-size:14px;font-weight:500;box-shadow:var(--shadow-lg);
+  display:flex;align-items:center;gap:10px;
+  transform:translateY(100px);opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1);
+}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-icon{font-size:18px}
+
+/* ════════════════════ FLOATING ICONS ════════════════════ */
+.floating-icons{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;
+}
+.fi{
+  position:absolute;font-size:28px;opacity:.12;
+  animation:drift linear infinite;
+}
+@keyframes drift{
+  0%{transform:translateY(100vh) rotate(0deg);opacity:0}
+  10%{opacity:.12}
+  90%{opacity:.12}
+  100%{transform:translateY(-100px) rotate(360deg);opacity:0}
+}
+
+/* ════════════════════ RESPONSIVE ════════════════════ */
+@media(max-width:1024px){
+  nav{padding:0 24px}
+  .nav-links{display:none}
+  .hero-inner,.owner-grid,.auth-wrap,.detail-layout{grid-template-columns:1fr}
+  .hero-visual,.auth-visual,.detail-imgs{display:none}
+  .marketplace-layout,.dashboard-layout{grid-template-columns:1fr}
+  .filters-panel,.sidebar{position:static}
+  .cats-grid{grid-template-columns:repeat(2,1fr)}
+  .listings-grid,.mkt-grid,.reviews-grid,.steps-grid,.stats-inner{grid-template-columns:1fr 1fr}
+  .dash-stats{grid-template-columns:1fr 1fr}
+  .dash-grid{grid-template-columns:1fr}
+  .container,.sec{padding-left:24px;padding-right:24px}
+  .search-strip{padding:32px 24px}
+  .auth-form-side{padding:40px 24px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:40px}
+  .hiw-step-big{grid-template-columns:1fr}
+  .hiw-step-visual{display:none}
+}
+@media(max-width:640px){
+  .cats-grid,.listings-grid,.mkt-grid,.reviews-grid,.steps-grid,.stats-inner,.dash-stats,.form-row,.role-selector{grid-template-columns:1fr}
+  .hero h1{font-size:40px}
+  .hero-actions{flex-direction:column}
+  .btn-hero,.btn-hero-ghost{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ════ TOAST ════ -->
+<div class="toast" id="toast"><span class="toast-icon">✅</span><span id="toast-msg">Action successful!</span></div>
+
+<!-- ════ NAV ════ -->
+<nav id="main-nav">
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="logo-mark">E</div>
+    EquipShare
+  </div>
+  <div class="nav-links">
+    <button class="nav-link active" id="nl-home" onclick="showPage('home');setActive('home')">Home</button>
+    <button class="nav-link" id="nl-marketplace" onclick="showPage('marketplace');setActive('marketplace')">Browse</button>
+    <button class="nav-link" id="nl-how" onclick="showPage('how');setActive('how')">How It Works</button>
+    <button class="nav-link" id="nl-list" onclick="showPage('list');setActive('list')">List Equipment</button>
+    <button class="nav-link" id="nl-dashboard" onclick="showPage('dashboard');setActive('dashboard')">Dashboard</button>
+  </div>
+  <div class="nav-right">
+    <button class="btn-ghost" onclick="showPage('signin')">Sign In</button>
+    <button class="btn-nav-primary" onclick="showPage('signup')">Get Started →</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: HOME
+═══════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-blob hero-blob-3"></div>
+    <div class="floating-icons" id="floatingIcons"></div>
+    <div class="hero-inner">
+      <div class="fade-up">
+        <div class="hero-pill"><div class="hero-pill-dot"></div><span>Peer-to-Peer Equipment Rental</span></div>
+        <h1>Rent Any<br><span class="highlight">Equipment</span><br>You Need.</h1>
+        <p class="hero-desc">Access thousands of tools, machines & gear — without buying them. Or earn passive income by listing what you own.</p>
+        <div class="hero-actions">
+          <button class="btn-hero" onclick="showPage('marketplace');setActive('marketplace')">
+            <span>Browse Equipment</span> <span>→</span>
+          </button>
+          <button class="btn-hero-ghost" onclick="showPage('list');setActive('list')">
+            <span>🏷️</span> <span>List Your Gear</span>
+          </button>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-avatars">
+            <div class="trust-avatar av-a">R</div>
+            <div class="trust-avatar av-b">P</div>
+            <div class="trust-avatar av-c">A</div>
+            <div class="trust-avatar av-d">K</div>
+          </div>
+          <div class="trust-text"><strong>12,000+</strong> users trust EquipShare</div>
+        </div>
+      </div>
+      <div class="hero-visual fade-up fade-up-d2">
+        <!-- Review floating card -->
+        <div class="hv-review">
+          <div class="hv-review-stars">★★★★★</div>
+          <div class="hv-review-text">"Saved ₹40K on equipment rental. Absolutely fantastic platform!"</div>
+          <div class="hv-review-author">
+            <div class="hv-review-av">R</div>
+            <div class="hv-review-name">Rahul M. · Owner</div>
+          </div>
+        </div>
+        <!-- Main equipment card -->
+        <div class="hv-main">
+          <div class="hv-img gi-1">
+            🏗️
+            <span class="hv-badge-new">Popular</span>
+            <button class="hv-wishlist" onclick="toast('Added to wishlist! ♥')">♡</button>
+          </div>
+          <div class="hv-body">
+            <span class="hv-cat">Construction</span>
+            <div class="hv-name">Rotary Hammer Drill SDS+</div>
+            <div class="hv-loc">📍 Navrangpura, Ahmedabad &nbsp;·&nbsp; ★★★★★</div>
+            <div class="hv-footer">
+              <div class="hv-price">₹450<sub>/day</sub></div>
+              <button class="hv-rent" onclick="showPage('detail');setActive('marketplace')">Rent Now</button>
+            </div>
+          </div>
+        </div>
+        <!-- Stat badge -->
+        <div class="hv-stat">
+          <div class="hv-stat-num">₹28K</div>
+          <div class="hv-stat-lbl">Avg. monthly earnings</div>
+        </div>
+        <!-- Booking widget -->
+        <div class="hv-booking">
+          <div class="booking-head"><div class="booking-dot"></div><div class="booking-title">Available Now</div></div>
+          <div class="booking-dates">
+            <div class="booking-date"><div class="booking-date-lbl">From</div><div class="booking-date-val">Mar 10, 2026</div></div>
+            <div class="booking-date"><div class="booking-date-lbl">Until</div><div class="booking-date-val">Mar 14, 2026</div></div>
+          </div>
+          <div class="booking-total"><span class="booking-total-lbl">Total (4 days)</span><span class="booking-total-amt">₹1,800</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search -->
+  <section class="search-strip">
+    <div class="search-strip-inner">
+      <div class="search-lbl">Find what you need right now</div>
+      <div class="search-bar">
+        <div class="sf"><div class="sf-lbl">Equipment</div><div class="sf-val ph">What do you need?</div></div>
+        <div class="sf"><div class="sf-lbl">Category</div><div class="sf-val ph">All categories</div></div>
+        <div class="sf"><div class="sf-lbl">Location</div><div class="sf-val">Ahmedabad, GJ</div></div>
+        <div class="sf"><div class="sf-lbl">Dates</div><div class="sf-val ph">Choose dates</div></div>
+        <button class="search-submit" onclick="showPage('marketplace');setActive('marketplace')">🔍 Search Equipment</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-it fade-up"><div class="stat-num">12K+</div><div class="stat-lbl">Equipment Listed</div></div>
+      <div class="stat-it fade-up fade-up-d1"><div class="stat-num">8.4K+</div><div class="stat-lbl">Happy Renters</div></div>
+      <div class="stat-it fade-up fade-up-d2"><div class="stat-num">50+</div><div class="stat-lbl">Cities Covered</div></div>
+      <div class="stat-it fade-up fade-up-d3"><div class="stat-num">4.9★</div><div class="stat-lbl">Average Rating</div></div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="sec">
+    <div class="container">
+      <div class="sec-header fade-up">
+        <div><div class="sec-eyebrow">Browse by Category</div><div class="sec-title">Every Tool,<br>Every Trade</div></div>
+        <span class="sec-link" onclick="showPage('marketplace');setActive('marketplace')">View all categories →</span>
+      </div>
+      <div class="cats-grid">
+        <div class="cat-card fade-up" onclick="showPage('marketplace');setActive('marketplace')">
+          <div class="cat-icon-wrap">🏗️</div>
+          <div class="cat-name">Construction</div><div class="cat-count">1,240 listings</div>
+          <div class="cat-arrow">→</div>
+        </div>
+        <div class="cat-card fade-up fade-up-d1" onclick="showPage('marketplace');setActive('marketplace')">
+          <div class="cat-icon-wrap">📷</div>
+          <div class="cat-name">Photography</div><div class="cat-count">890 listings</div>
+          <div class="cat-arrow">→</div>
+        </div>
+        <div class="cat-card fade-up fade-up-d2" onclick="showPage('marketplace');setActive('marketplace')">
+          <div class="cat-icon-wrap">🔧</div>
+          <div class="cat-name">Tools & Hardware</div><div class="cat-count">2,100 listings</div>
+          <div class="cat-arrow">→</div>
+        </div>
+        <div class="cat-card fade-up fade-up-d3" onclick="showPage('marketplace');setActive('marketplace')">
+          <div class="cat-icon-wrap">🎪</div>
+          <div class="cat-name">Event Equipment</div><div class="cat-count">670 listings</div>
+          <div class="cat-arrow">→</div>
+        </div>
+        <div class="cat-card fade-up" onclick="showPage('marketplace');setActive('marketplace')">
+          <div class="cat-icon-wrap">💻</div>
+          <div class="cat-name">Electronics</div><div class="cat-count">1,050 listings</div>
+          <div class="cat-arrow">→</div>
+        </div>
+        <div class="cat-card fade-up fade-up-d1" onclick="showPage('marketplace');setActive('marketplace')">
+          <div class="cat-icon-wrap">🚜</div>
+          <div class="cat-name">Agricultural</div><div class="cat-count">430 listings</div>
+          <div class="cat-arrow">→</div>
+        </div>
+        <div class="cat-card fade-up fade-up-d2" onclick="showPage('marketplace');setActive('marketplace')">
+          <div class="cat-icon-wrap">🎬</div>
+          <div class="cat-name">Film & Media</div><div class="cat-count">340 listings</div>
+          <div class="cat-arrow">→</div>
+        </div>
+        <div class="cat-card fade-up fade-up-d3" onclick="showPage('marketplace');setActive('marketplace')">
+          <div class="cat-icon-wrap">🪑</div>
+          <div class="cat-name">Furniture & Decor</div><div class="cat-count">780 listings</div>
+          <div class="cat-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Listings -->
+  <section class="sec sec-alt">
+    <div class="container">
+      <div class="sec-header fade-up">
+        <div><div class="sec-eyebrow">Featured Listings</div><div class="sec-title">Top-Rated Near You</div></div>
+        <span class="sec-link" onclick="showPage('marketplace');setActive('marketplace')">View all →</span>
+      </div>
+      <div class="listings-grid">
+        <div class="eq-card fade-up" onclick="showPage('detail');setActive('marketplace')">
+          <div class="eq-img gi-1"><span>🏗️</span><span class="eq-badge badge-hot">🔥 Hot</span><button class="eq-wish" onclick="event.stopPropagation();toast('Saved to wishlist!')">♡</button></div>
+          <div class="eq-body">
+            <div class="eq-top"><span class="eq-cat ec-blue">Construction</span><div class="eq-rating"><span class="s">★</span> 4.9 <span style="color:var(--text3);font-weight:400">(42)</span></div></div>
+            <div class="eq-name">Rotary Hammer Drill SDS+</div>
+            <div class="eq-loc">📍 Navrangpura, Ahmedabad</div>
+            <div class="eq-footer"><div class="eq-price">₹450<sub>/day</sub></div><button class="btn-rent">Rent Now</button></div>
+          </div>
+        </div>
+        <div class="eq-card fade-up fade-up-d1" onclick="showPage('detail');setActive('marketplace')">
+          <div class="eq-img gi-2"><span>📷</span><span class="eq-badge badge-new">New</span><button class="eq-wish" onclick="event.stopPropagation();toast('Saved to wishlist!')">♡</button></div>
+          <div class="eq-body">
+            <div class="eq-top"><span class="eq-cat ec-teal">Photography</span><div class="eq-rating"><span class="s">★</span> 5.0 <span style="color:var(--text3);font-weight:400">(8)</span></div></div>
+            <div class="eq-name">Sony A7 IV Full-Frame Camera</div>
+            <div class="eq-loc">📍 Satellite, Ahmedabad</div>
+            <div class="eq-footer"><div class="eq-price">₹1,200<sub>/day</sub></div><button class="btn-rent">Rent Now</button></div>
+          </div>
+        </div>
+        <div class="eq-card fade-up fade-up-d2" onclick="showPage('detail');setActive('marketplace')">
+          <div class="eq-img gi-3"><span>🎪</span><span class="eq-badge badge-top">Top Rated</span><button class="eq-wish" onclick="event.stopPropagation();toast('Saved to wishlist!')">♡</button></div>
+          <div class="eq-body">
+            <div class="eq-top"><span class="eq-cat ec-amber">Events</span><div class="eq-rating"><span class="s">★</span> 4.8 <span style="color:var(--text3);font-weight:400">(27)</span></div></div>
+            <div class="eq-name">PA Speaker System 2000W</div>
+            <div class="eq-loc">📍 Bopal, Ahmedabad</div>
+            <div class="eq-footer"><div class="eq-price">₹2,500<sub>/day</sub></div><button class="btn-rent">Rent Now</button></div>
+          </div>
+        </div>
+        <div class="eq-card fade-up" onclick="showPage('detail');setActive('marketplace')">
+          <div class="eq-img gi-4"><span>🚁</span><button class="eq-wish" onclick="event.stopPropagation();toast('Saved to wishlist!')">♡</button></div>
+          <div class="eq-body">
+            <div class="eq-top"><span class="eq-cat ec-blue">Electronics</span><div class="eq-rating"><span class="s">★</span> 4.9 <span style="color:var(--text3);font-weight:400">(19)</span></div></div>
+            <div class="eq-name">DJI Mavic 3 Pro Drone</div>
+            <div class="eq-loc">📍 Thaltej, Ahmedabad</div>
+            <div class="eq-footer"><div class="eq-price">₹3,000<sub>/day</sub></div><button class="btn-rent">Rent Now</button></div>
+          </div>
+        </div>
+        <div class="eq-card fade-up fade-up-d1" onclick="showPage('detail');setActive('marketplace')">
+          <div class="eq-img gi-5"><span>💡</span><span class="eq-badge badge-new">New</span><button class="eq-wish" onclick="event.stopPropagation();toast('Saved to wishlist!')">♡</button></div>
+          <div class="eq-body">
+            <div class="eq-top"><span class="eq-cat ec-teal">Film & Media</span><div class="eq-rating"><span class="s">★</span> 4.7 <span style="color:var(--text3);font-weight:400">(12)</span></div></div>
+            <div class="eq-name">Aputure 600D Pro LED Light</div>
+            <div class="eq-loc">📍 Prahlad Nagar, Ahmedabad</div>
+            <div class="eq-footer"><div class="eq-price">₹900<sub>/day</sub></div><button class="btn-rent">Rent Now</button></div>
+          </div>
+        </div>
+        <div class="eq-card fade-up fade-up-d2" onclick="showPage('detail');setActive('marketplace')">
+          <div class="eq-img gi-6"><span>🚜</span><span class="eq-badge badge-hot">🔥 Hot</span><button class="eq-wish" onclick="event.stopPropagation();toast('Saved to wishlist!')">♡</button></div>
+          <div class="eq-body">
+            <div class="eq-top"><span class="eq-cat ec-amber">Agricultural</span><div class="eq-rating"><span class="s">★</span> 4.8 <span style="color:var(--text3);font-weight:400">(33)</span></div></div>
+            <div class="eq-name">Mini Tractor with Rotavator</div>
+            <div class="eq-loc">📍 Sanand, Ahmedabad</div>
+            <div class="eq-footer"><div class="eq-price">₹1,800<sub>/day</sub></div><button class="btn-rent">Rent Now</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="sec sec-dark">
+    <div class="container">
+      <div style="text-align:center;max-width:560px;margin:0 auto 60px" class="fade-up">
+        <div class="sec-eyebrow">Simple Process</div>
+        <div class="sec-title">Rent in 3 Steps.<br>Done in Minutes.</div>
+      </div>
+      <div class="steps-grid">
+        <div class="step fade-up">
+          <div class="step-bg-num">1</div>
+          <div class="step-num">01</div>
+          <div class="step-icon">🔍</div>
+          <div class="step-title">Search & Discover</div>
+          <div class="step-desc">Browse thousands of equipment listings across categories. Filter by location, price, and availability.</div>
+        </div>
+        <div class="step fade-up fade-up-d1">
+          <div class="step-bg-num">2</div>
+          <div class="step-num">02</div>
+          <div class="step-icon">📅</div>
+          <div class="step-title">Book & Pay Securely</div>
+          <div class="step-desc">Select your rental dates, review total cost, and pay through our secure escrow system.</div>
+        </div>
+        <div class="step fade-up fade-up-d2">
+          <div class="step-bg-num">3</div>
+          <div class="step-num">03</div>
+          <div class="step-icon">✅</div>
+          <div class="step-title">Pick Up & Get to Work</div>
+          <div class="step-desc">Coordinate pickup or delivery with the owner. Use it, return it, and leave a review.</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:48px">
+        <button class="btn-hero" onclick="showPage('how');setActive('how')">Learn More →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Owner CTA -->
+  <section class="sec">
+    <div class="container">
+      <div class="owner-grid">
+        <div class="owner-viz fade-up">
+          <div class="earn-head">
+            <div><div class="earn-lbl">Monthly Earnings</div><div class="earn-val">₹28,400</div></div>
+            <div class="earn-trend">▲ 18% this month</div>
+          </div>
+          <div class="bar-wrap"><div class="bar-fill" style="width:74%"></div></div>
+          <div style="height:16px"></div>
+          <div class="earn-head">
+            <div><div class="earn-lbl">Active Rentals</div><div class="earn-val">3 items</div></div>
+            <div class="earn-trend">● Live</div>
+          </div>
+          <div class="bar-wrap"><div class="bar-fill" style="width:45%;background:linear-gradient(90deg,var(--secondary),var(--accent))"></div></div>
+          <div class="mini-stats">
+            <div class="mini-stat"><div class="ms-icon">📊</div><div class="ms-val">94%</div><div class="ms-lbl">Utilization</div></div>
+            <div class="mini-stat"><div class="ms-icon">⭐</div><div class="ms-val">4.9★</div><div class="ms-lbl">Owner Rating</div></div>
+            <div class="mini-stat"><div class="ms-icon">💰</div><div class="ms-val">₹1.4L</div><div class="ms-lbl">Total Earned</div></div>
+            <div class="mini-stat"><div class="ms-icon">🤝</div><div class="ms-val">127</div><div class="ms-lbl">Rentals Done</div></div>
+          </div>
+        </div>
+        <div class="fade-up fade-up-d1">
+          <div class="sec-eyebrow">For Equipment Owners</div>
+          <div class="sec-title">Your Idle Gear<br>Should Be Earning.</div>
+          <div class="perks">
+            <div class="perk"><div class="perk-ic blue">💰</div><div class="perk-text"><strong>Set Your Own Price</strong><span>Control daily, weekly, and monthly rates. Update anytime.</span></div></div>
+            <div class="perk"><div class="perk-ic teal">🛡️</div><div class="perk-text"><strong>Secure Payments</strong><span>All transactions are processed through our protected platform.</span></div></div>
+            <div class="perk"><div class="perk-ic amber">📊</div><div class="perk-text"><strong>Owner Dashboard</strong><span>Track bookings, earnings, and reviews from one clean view.</span></div></div>
+          </div>
+          <button class="btn-hero" onclick="showPage('list');setActive('list')">Start Listing Free →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="sec sec-alt">
+    <div class="container">
+      <div style="text-align:center;max-width:540px;margin:0 auto 52px" class="fade-up">
+        <div class="sec-eyebrow">Testimonials</div>
+        <div class="sec-title">Trusted by Thousands</div>
+      </div>
+      <div class="reviews-grid">
+        <div class="rev-card fade-up">
+          <div class="rev-stars">★★★★★</div>
+          <div class="rev-text">"Rented a concrete mixer for a weekend project. Dead simple process — booked in minutes and equipment was perfect. Will use EquipShare again and again."</div>
+          <div class="rev-author"><div class="rev-av ra-1">R</div><div><div class="rev-name">Rahul Mehta</div><div class="rev-role">Contractor, Ahmedabad</div></div></div>
+        </div>
+        <div class="rev-card fade-up fade-up-d1">
+          <div class="rev-stars">★★★★★</div>
+          <div class="rev-text">"Listed my camera gear and earned ₹22,000 last month. Never thought my equipment sitting on a shelf could generate real passive income. Incredible platform!"</div>
+          <div class="rev-author"><div class="rev-av ra-2">P</div><div><div class="rev-name">Priya Sharma</div><div class="rev-role">Photographer & Owner</div></div></div>
+        </div>
+        <div class="rev-card fade-up fade-up-d2">
+          <div class="rev-stars">★★★★☆</div>
+          <div class="rev-text">"Used EquipShare to source PA systems for an event at short notice. Owner was super responsive and equipment quality was top notch. Saved us a huge purchase."</div>
+          <div class="rev-author"><div class="rev-av ra-3">A</div><div><div class="rev-name">Arjun Patel</div><div class="rev-role">Event Coordinator</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo"><div class="logo-mark">E</div>EquipShare</div>
+          <p>The smarter way to rent, share, and monetize equipment. Built for those who build things.</p>
+          <div class="footer-newsletter">
+            <input class="fn-input" placeholder="Your email address"/>
+            <button class="fn-btn" onclick="toast('Subscribed! 🎉')">Subscribe</button>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Platform</h4><a onclick="showPage('marketplace');setActive('marketplace')">Browse Equipment</a><a>Categories</a><a onclick="showPage('how');setActive('how')">How It Works</a><a>Pricing</a></div>
+        <div class="footer-col"><h4>Owners</h4><a onclick="showPage('list');setActive('list')">List Equipment</a><a onclick="showPage('dashboard');setActive('dashboard')">Dashboard</a><a>Earnings</a><a>Safety Guide</a></div>
+        <div class="footer-col"><h4>Company</h4><a>About Us</a><a>Blog</a><a>Support</a><a>Privacy Policy</a></div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 EquipShare. All rights reserved.</div>
+        <div class="footer-socials">
+          <button class="soc">𝕏</button><button class="soc">in</button><button class="soc">f</button><button class="soc">▶</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: MARKETPLACE
+═══════════════════════════════════════════ -->
+<div class="page" id="page-marketplace">
+  <div style="padding-top:72px;background:linear-gradient(135deg,var(--primary-light),var(--secondary-light));padding-bottom:40px">
+    <div class="container" style="padding-top:40px">
+      <div style="margin-bottom:8px" class="sec-eyebrow">Marketplace</div>
+      <h1 style="font-family:'Fraunces',serif;font-size:36px;font-weight:900;color:var(--text);letter-spacing:-1px;margin-bottom:8px">Find Your Equipment</h1>
+      <p style="font-size:15px;color:var(--text2);margin-bottom:24px">12,000+ listings across Ahmedabad and beyond</p>
+      <div class="search-bar" style="max-width:800px;background:#fff;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-lg)">
+        <div class="sf" style="flex:2"><div class="sf-lbl">Search</div><div class="sf-val ph">e.g. Concrete mixer, Camera...</div></div>
+        <div class="sf"><div class="sf-lbl">Location</div><div class="sf-val">Ahmedabad, GJ</div></div>
+        <button class="search-submit" style="padding:0 28px">🔍 Search</button>
+      </div>
+    </div>
+  </div>
+  <div class="container sec" style="padding-top:40px">
+    <div class="marketplace-layout">
+      <!-- Filters -->
+      <div class="filters-panel">
+        <div class="filter-title">Filters</div>
+        <div class="filter-sec">
+          <div class="filter-sec-title">Category</div>
+          <div class="filter-chips">
+            <button class="chip selected">All</button>
+            <button class="chip" onclick="toggleChip(this)">Construction</button>
+            <button class="chip" onclick="toggleChip(this)">Photography</button>
+            <button class="chip" onclick="toggleChip(this)">Events</button>
+            <button class="chip" onclick="toggleChip(this)">Electronics</button>
+            <button class="chip" onclick="toggleChip(this)">Agricultural</button>
+            <button class="chip" onclick="toggleChip(this)">Film</button>
+            <button class="chip" onclick="toggleChip(this)">Tools</button>
+          </div>
+        </div>
+        <div class="filter-sec">
+          <div class="filter-sec-title">Price Range (₹/day)</div>
+          <div class="price-range">
+            <input class="price-input" placeholder="Min" value="0"/>
+            <span class="range-sep">—</span>
+            <input class="price-input" placeholder="Max" value="5000"/>
+          </div>
+        </div>
+        <div class="filter-sec">
+          <div class="filter-sec-title">Availability</div>
+          <div class="filter-chips">
+            <button class="chip selected">Any time</button>
+            <button class="chip" onclick="toggleChip(this)">Today</button>
+            <button class="chip" onclick="toggleChip(this)">This week</button>
+            <button class="chip" onclick="toggleChip(this)">This month</button>
+          </div>
+        </div>
+        <div class="filter-sec">
+          <div class="filter-sec-title">Rating</div>
+          <div class="filter-check">
+            <label class="check-item"><div class="check-box checked">✓</div><span class="check-lbl">4.5★ & above</span></label>
+            <label class="check-item"><div class="check-box">✓</div><span class="check-lbl">4.0★ & above</span></label>
+            <label class="check-item"><div class="check-box">✓</div><span class="check-lbl">Any rating</span></label>
+          </div>
+        </div>
+        <button class="btn-primary" style="width:100%;padding:12px" onclick="toast('Filters applied!')">Apply Filters</button>
+      </div>
+      <!-- Grid -->
+      <div>
+        <div class="mkt-header">
+          <div class="mkt-count"><span>247</span> equipment found</div>
+          <div class="mkt-sort">
+            <span style="font-size:13px;color:var(--text3)">Sort by:</span>
+            <select class="sort-select"><option>Most Relevant</option><option>Price: Low to High</option><option>Price: High to Low</option><option>Highest Rated</option><option>Newest</option></select>
+          </div>
+        </div>
+        <div class="mkt-grid">
+          <div class="eq-card" onclick="showPage('detail');setActive('marketplace')">
+            <div class="eq-img gi-1"><span>🏗️</span><span class="eq-badge badge-hot">🔥 Hot</span><button class="eq-wish" onclick="event.stopPropagation();toast('Saved!')">♡</button></div>
+            <div class="eq-body">
+              <div class="eq-top"><span class="eq-cat ec-blue">Construction</span><div class="eq-rating"><span class="s">★</span> 4.9 <span style="color:var(--text3);font-weight:400">(42)</span></div></div>
+              <div class="eq-name">Rotary Hammer Drill SDS+</div>
+              <div class="eq-loc">📍 Navrangpura</div>
+              <div class="eq-footer"><div class="eq-price">₹450<sub>/day</sub></div><button class="btn-rent">Rent</button></div>
+            </div>
+          </div>
+          <div class="eq-card" onclick="showPage('detail');setActive('marketplace')">
+            <div class="eq-img gi-2"><span>📷</span><span class="eq-badge badge-new">New</span><button class="eq-wish" onclick="event.stopPropagation();toast('Saved!')">♡</button></div>
+            <div class="eq-body">
+              <div class="eq-top"><span class="eq-cat ec-teal">Photography</span><div class="eq-rating"><span class="s">★</span> 5.0 <span style="color:var(--text3);font-weight:400">(8)</span></div></div>
+              <div class="eq-name">Sony A7 IV Camera</div>
+              <div class="eq-loc">📍 Satellite</div>
+              <div class="eq-footer"><div class="eq-price">₹1,200<sub>/day</sub></div><button class="btn-rent">Rent</button></div>
+            </div>
+          </div>
+          <div class="eq-card" onclick="showPage('detail');setActive('marketplace')">
+            <div class="eq-img gi-3"><span>🎪</span><button class="eq-wish" onclick="event.stopPropagation();toast('Saved!')">♡</button></div>
+            <div class="eq-body">
+              <div class="eq-top"><span class="eq-cat ec-amber">Events</span><div class="eq-rating"><span class="s">★</span> 4.8 <span style="color:var(--text3);font-weight:400">(27)</span></div></div>
+              <div class="eq-name">PA Speaker System 2000W</div>
+              <div class="eq-loc">📍 Bopal</div>
+              <div class="eq-footer"><div class="eq-price">₹2,500<sub>/day</sub></div><button class="btn-rent">Rent</button></div>
+            </div>
+          </div>
+          <div class="eq-card" onclick="showPage('detail');setActive('marketplace')">
+            <div class="eq-img gi-4"><span>🚁</span><span class="eq-badge badge-top">Top Rated</span><button class="eq-wish" onclick="event.stopPropagation();toast('Saved!')">♡</button></div>
+            <div class="eq-body">
+              <div class="eq-top"><span class="eq-cat ec-blue">Electronics</span><div class="eq-rating"><span class="s">★</span> 4.9 <span style="color:var(--text3);font-weight:400">(19)</span></div></div>
+              <div class="eq-name">DJI Mavic 3 Pro Drone</div>
+              <div class="eq-loc">📍 Thaltej</div>
+              <div class="eq-footer"><div class="eq-price">₹3,000<sub>/day</sub></div><button class="btn-rent">Rent</button></div>
+            </div>
+          </div>
+          <div class="eq-card" onclick="showPage('detail');setActive('marketplace')">
+            <div class="eq-img gi-5"><span>💡</span><button class="eq-wish" onclick="event.stopPropagation();toast('Saved!')">♡</button></div>
+            <div class="eq-body">
+              <div class="eq-top"><span class="eq-cat ec-teal">Film</span><div class="eq-rating"><span class="s">★</span> 4.7 <span style="color:var(--text3);font-weight:400">(12)</span></div></div>
+              <div class="eq-name">Aputure 600D Pro LED</div>
+              <div class="eq-loc">📍 Prahlad Nagar</div>
+              <div class="eq-footer"><div class="eq-price">₹900<sub>/day</sub></div><button class="btn-rent">Rent</button></div>
+            </div>
+          </div>
+          <div class="eq-card" onclick="showPage('detail');setActive('marketplace')">
+            <div class="eq-img gi-6"><span>🚜</span><span class="eq-badge badge-hot">🔥 Hot</span><button class="eq-wish" onclick="event.stopPropagation();toast('Saved!')">♡</button></div>
+            <div class="eq-body">
+              <div class="eq-top"><span class="eq-cat ec-amber">Agricultural</span><div class="eq-rating"><span class="s">★</span> 4.8 <span style="color:var(--text3);font-weight:400">(33)</span></div></div>
+              <div class="eq-name">Mini Tractor + Rotavator</div>
+              <div class="eq-loc">📍 Sanand</div>
+              <div class="eq-footer"><div class="eq-price">₹1,800<sub>/day</sub></div><button class="btn-rent">Rent</button></div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:40px">
+          <button class="btn-outline" onclick="toast('Loading more listings...')">Load More Equipment</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: EQUIPMENT DETAIL
+═══════════════════════════════════════════ -->
+<div class="page" id="page-detail">
+  <div style="padding-top:72px">
+    <div class="container" style="padding-top:32px">
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text3);margin-bottom:24px">
+        <span style="cursor:pointer;color:var(--primary)" onclick="showPage('home');setActive('home')">Home</span>
+        <span>›</span>
+        <span style="cursor:pointer;color:var(--primary)" onclick="showPage('marketplace');setActive('marketplace')">Browse</span>
+        <span>›</span>
+        <span>Rotary Hammer Drill SDS+</span>
+      </div>
+      <div class="detail-layout">
+        <div>
+          <div class="detail-imgs">
+            <div class="detail-main-img">🏗️</div>
+            <div class="detail-thumb-row">
+              <div class="detail-thumb active t2">🔧</div>
+              <div class="detail-thumb t3">⚙️</div>
+              <div class="detail-thumb t4">🏗️</div>
+            </div>
+          </div>
+          <div class="detail-tags">
+            <span class="eq-cat ec-blue">Construction</span>
+            <span class="eq-badge badge-hot" style="position:static;border-radius:100px">🔥 Popular</span>
+            <span style="background:#DCFCE7;color:#16A34A;font-size:11px;font-weight:700;padding:4px 10px;border-radius:100px">✓ Available</span>
+          </div>
+          <h1 class="detail-h1">Rotary Hammer Drill SDS+</h1>
+          <div class="detail-meta">
+            <span>📍 Navrangpura, Ahmedabad</span>
+            <span><span style="color:var(--accent)">★</span> <strong>4.9</strong> (42 reviews)</span>
+            <span>🤝 <strong>127</strong> rentals</span>
+          </div>
+          <p class="detail-desc">Professional-grade Rotary Hammer Drill with SDS+ chuck. Ideal for drilling into concrete, brick, stone and masonry. 850W motor with 3 operating modes — rotary drill, hammer drill, and chisel only. Includes a full set of SDS+ bits and chisels.</p>
+          <div class="detail-features">
+            <div class="det-feat"><span class="det-feat-ic">✓</span> 850W Professional Motor</div>
+            <div class="det-feat"><span class="det-feat-ic">✓</span> SDS+ Chuck System</div>
+            <div class="det-feat"><span class="det-feat-ic">✓</span> 3 Operating Modes</div>
+            <div class="det-feat"><span class="det-feat-ic">✓</span> Vibration Dampening</div>
+            <div class="det-feat"><span class="det-feat-ic">✓</span> Full Bit Set Included</div>
+            <div class="det-feat"><span class="det-feat-ic">✓</span> Carry Case Included</div>
+          </div>
+          <div class="detail-owner">
+            <div class="owner-av">R</div>
+            <div style="flex:1">
+              <div class="owner-name">Rahul Mehta</div>
+              <div class="owner-stats">⭐ 4.9 rating · 127 rentals · Member since 2023</div>
+            </div>
+            <button class="btn-outline" style="font-size:13px;padding:9px 18px" onclick="toast('Message sent to owner!')">💬 Message</button>
+          </div>
+          <!-- Reviews section -->
+          <div style="margin-top:32px">
+            <h3 style="font-family:'Fraunces',serif;font-weight:700;font-size:20px;color:var(--text);margin-bottom:20px">Reviews (42)</h3>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div style="padding:20px;border:1px solid var(--border);border-radius:var(--r)">
+                <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+                  <div style="font-weight:600;font-size:14px;color:var(--text)">Arjun Patel</div>
+                  <div style="color:var(--accent);font-size:13px">★★★★★</div>
+                </div>
+                <p style="font-size:14px;color:var(--text2);line-height:1.7">Drill was in perfect condition, very powerful. Completed my whole flooring project with ease. Owner was prompt with handover.</p>
+              </div>
+              <div style="padding:20px;border:1px solid var(--border);border-radius:var(--r)">
+                <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+                  <div style="font-weight:600;font-size:14px;color:var(--text)">Meera Shah</div>
+                  <div style="color:var(--accent);font-size:13px">★★★★☆</div>
+                </div>
+                <p style="font-size:14px;color:var(--text2);line-height:1.7">Great equipment, worked exactly as described. Would recommend to anyone doing renovation work.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Booking Card -->
+        <div>
+          <div class="booking-card">
+            <div class="bc-price">₹450<sub>/day</sub></div>
+            <div class="bc-rating"><span style="color:var(--accent)">★</span> 4.9 · 42 reviews · 127 rentals</div>
+            <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:10px">Select Rental Dates</div>
+            <div class="bc-date-grid">
+              <div class="bc-date-field"><div class="bc-date-lbl">Start Date</div><div class="bc-date-val">Mar 10, 2026</div></div>
+              <div class="bc-date-field"><div class="bc-date-lbl">End Date</div><div class="bc-date-val">Mar 14, 2026</div></div>
+            </div>
+            <div style="margin:14px 0;padding:12px;background:var(--bg);border-radius:var(--r-sm);font-size:13px;color:var(--text2)">
+              📦 Security deposit: <strong style="color:var(--text)">₹2,000</strong> (refunded on return)
+            </div>
+            <div class="bc-summary">
+              <div class="bc-row"><span>₹450 × 4 days</span><span>₹1,800</span></div>
+              <div class="bc-row"><span>Security deposit</span><span>₹2,000</span></div>
+              <div class="bc-row"><span>Platform fee (5%)</span><span>₹90</span></div>
+            </div>
+            <div class="bc-total-row"><span>Total</span><span>₹3,890</span></div>
+            <button class="bc-book-btn" onclick="toast('Booking confirmed! 🎉 Redirecting to payment...')">Confirm & Pay ₹3,890</button>
+            <button class="bc-msg-btn" onclick="toast('Message sent to Rahul!')">💬 Message Owner</button>
+            <div class="bc-guarantee">🔒 Safe & secure payment. Cancel free within 24hrs.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: HOW IT WORKS
+═══════════════════════════════════════════ -->
+<div class="page" id="page-how">
+  <div class="hiw-hero">
+    <div class="container">
+      <div class="sec-eyebrow">How EquipShare Works</div>
+      <h1 style="font-family:'Fraunces',serif;font-size:52px;font-weight:900;color:var(--text);letter-spacing:-2px;margin-bottom:16px">Simple. Fast. Trusted.</h1>
+      <p style="font-size:18px;color:var(--text2);max-width:560px;margin:0 auto;line-height:1.75">Whether you're renting equipment or listing your gear, EquipShare makes the whole process effortless.</p>
+    </div>
+  </div>
+  <div class="hiw-steps-full">
+    <div class="container">
+      <h2 style="font-family:'Fraunces',serif;font-size:28px;font-weight:900;color:var(--primary);margin-bottom:48px;letter-spacing:-.5px">For Renters</h2>
+      <div class="hiw-step-big">
+        <div>
+          <div class="hiw-step-num">01</div>
+          <h3 class="hiw-step-title">Search & Discover Equipment</h3>
+          <p class="hiw-step-desc">Use our powerful search to find the exact equipment you need. Filter by category, location, price range, and availability dates. Browse detailed listings with photos, descriptions, and verified reviews.</p>
+        </div>
+        <div class="hiw-step-visual hsv1">🔍</div>
+      </div>
+      <div class="hiw-step-big reverse">
+        <div>
+          <div class="hiw-step-num">02</div>
+          <h3 class="hiw-step-title">Book & Pay Securely</h3>
+          <p class="hiw-step-desc">Select your rental start and end dates. Review the total breakdown including rental cost, security deposit, and platform fee. Pay through our secure payment gateway — your money is held safely until the rental is confirmed.</p>
+        </div>
+        <div class="hiw-step-visual hsv2">💳</div>
+      </div>
+      <div class="hiw-step-big">
+        <div>
+          <div class="hiw-step-num">03</div>
+          <h3 class="hiw-step-title">Pick Up & Use Your Equipment</h3>
+          <p class="hiw-step-desc">Coordinate pickup or delivery with the equipment owner through our in-app messaging. Use the equipment for your rental period, then return it in the same condition. Leave a review to help the community!</p>
+        </div>
+        <div class="hiw-step-visual hsv3">✅</div>
+      </div>
+      <div style="height:1px;background:var(--border);margin:64px 0"></div>
+      <h2 style="font-family:'Fraunces',serif;font-size:28px;font-weight:900;color:var(--secondary);margin-bottom:48px;letter-spacing:-.5px">For Equipment Owners</h2>
+      <div class="hiw-step-big">
+        <div>
+          <div class="hiw-step-num">01</div>
+          <h3 class="hiw-step-title" style="color:var(--secondary)">List Your Equipment</h3>
+          <p class="hiw-step-desc">Create a listing in minutes. Add photos, description, pricing, availability dates, and your location. Our smart category system ensures your listing reaches the right renters.</p>
+        </div>
+        <div class="hiw-step-visual hsv2">🏷️</div>
+      </div>
+      <div class="hiw-step-big reverse">
+        <div>
+          <div class="hiw-step-num">02</div>
+          <h3 class="hiw-step-title" style="color:var(--secondary)">Accept Rental Requests</h3>
+          <p class="hiw-step-desc">Receive rental requests from verified renters. Review the booking details, communicate directly with renters if needed, and accept or decline at your discretion.</p>
+        </div>
+        <div class="hiw-step-visual hsv1">📬</div>
+      </div>
+      <div class="hiw-step-big">
+        <div>
+          <div class="hiw-step-num">03</div>
+          <h3 class="hiw-step-title" style="color:var(--secondary)">Earn Passive Income</h3>
+          <p class="hiw-step-desc">Get paid automatically after the rental is complete. Track your earnings, manage multiple listings, and watch your idle equipment become a source of reliable monthly income.</p>
+        </div>
+        <div class="hiw-step-visual hsv3">💰</div>
+      </div>
+      <div style="text-align:center;margin-top:64px;padding:64px;background:linear-gradient(135deg,var(--primary-light),var(--secondary-light));border-radius:var(--r-xl)">
+        <h3 style="font-family:'Fraunces',serif;font-size:36px;font-weight:900;color:var(--text);margin-bottom:12px">Ready to get started?</h3>
+        <p style="font-size:16px;color:var(--text2);margin-bottom:32px">Join thousands of users already on EquipShare.</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+          <button class="btn-hero" onclick="showPage('marketplace');setActive('marketplace')">Browse Equipment</button>
+          <button class="btn-hero-ghost" onclick="showPage('signup')">List Your Gear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: LIST EQUIPMENT
+═══════════════════════════════════════════ -->
+<div class="page" id="page-list">
+  <div style="padding-top:72px;background:linear-gradient(135deg,var(--secondary-light),var(--primary-light));padding-bottom:48px">
+    <div class="container" style="padding-top:40px;text-align:center">
+      <div class="sec-eyebrow" style="justify-content:center">List Equipment</div>
+      <h1 style="font-family:'Fraunces',serif;font-size:44px;font-weight:900;color:var(--text);letter-spacing:-1.5px;margin-bottom:12px">Turn Idle Gear into Income</h1>
+      <p style="font-size:16px;color:var(--text2);max-width:500px;margin:0 auto">Fill in the details below to create your listing. It only takes a few minutes.</p>
+    </div>
+  </div>
+  <div class="container sec" style="padding-top:48px;max-width:800px">
+    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r-xl);padding:40px;box-shadow:var(--shadow)">
+      <h2 style="font-family:'Fraunces',serif;font-weight:700;font-size:22px;color:var(--text);margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--border)">📋 Equipment Details</h2>
+      <div class="form-group">
+        <label class="form-lbl">Equipment Title *</label>
+        <input class="form-input" placeholder="e.g. Bosch Rotary Hammer Drill 850W"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-lbl">Category *</label>
+          <select class="form-input"><option>Select category</option><option>Construction</option><option>Photography</option><option>Events</option><option>Electronics</option><option>Agricultural</option><option>Film & Media</option><option>Tools</option><option>Furniture</option></select>
+        </div>
+        <div class="form-group">
+          <label class="form-lbl">Condition</label>
+          <select class="form-input"><option>Excellent</option><option>Good</option><option>Fair</option></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-lbl">Description *</label>
+        <textarea class="form-input" rows="4" placeholder="Describe your equipment, its features, what's included, and any usage notes..."></textarea>
+      </div>
+      <h2 style="font-family:'Fraunces',serif;font-weight:700;font-size:22px;color:var(--text);margin:32px 0 28px;padding-bottom:20px;border-bottom:1px solid var(--border)">💰 Pricing</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-lbl">Daily Rate (₹) *</label>
+          <input class="form-input" placeholder="e.g. 450"/>
+        </div>
+        <div class="form-group">
+          <label class="form-lbl">Weekly Rate (₹)</label>
+          <input class="form-input" placeholder="e.g. 2800 (optional)"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-lbl">Security Deposit (₹) *</label>
+          <input class="form-input" placeholder="e.g. 2000"/>
+        </div>
+        <div class="form-group">
+          <label class="form-lbl">Min. Rental Days</label>
+          <input class="form-input" placeholder="e.g. 1"/>
+        </div>
+      </div>
+      <h2 style="font-family:'Fraunces',serif;font-weight:700;font-size:22px;color:var(--text);margin:32px 0 28px;padding-bottom:20px;border-bottom:1px solid var(--border)">📍 Location & Availability</h2>
+      <div class="form-group">
+        <label class="form-lbl">Location *</label>
+        <input class="form-input" placeholder="Area, City"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-lbl">Available From</label>
+          <input class="form-input" type="date"/>
+        </div>
+        <div class="form-group">
+          <label class="form-lbl">Available Until</label>
+          <input class="form-input" type="date"/>
+        </div>
+      </div>
+      <h2 style="font-family:'Fraunces',serif;font-weight:700;font-size:22px;color:var(--text);margin:32px 0 28px;padding-bottom:20px;border-bottom:1px solid var(--border)">📸 Upload Images</h2>
+      <div style="border:2px dashed var(--border);border-radius:var(--r-lg);padding:48px;text-align:center;cursor:pointer;transition:border-color .2s" onmouseenter="this.style.borderColor='var(--primary)'" onmouseleave="this.style.borderColor='var(--border)'" onclick="toast('File upload dialog opened!')">
+        <div style="font-size:40px;margin-bottom:12px">📷</div>
+        <div style="font-size:15px;font-weight:600;color:var(--text)">Click to upload or drag & drop</div>
+        <div style="font-size:13px;color:var(--text3);margin-top:4px">PNG, JPG up to 10MB (max 8 images)</div>
+        <button class="btn-outline" style="margin-top:16px;font-size:13px" onclick="event.stopPropagation();toast('Upload clicked!')">Choose Files</button>
+      </div>
+      <div style="margin-top:36px;display:flex;gap:14px">
+        <button class="btn-hero" onclick="toast('🎉 Listing submitted for review! Goes live in 2 hours.')" style="flex:1;justify-content:center">Submit Listing →</button>
+        <button class="btn-outline" style="flex:1">Save as Draft</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: DASHBOARD
+═══════════════════════════════════════════ -->
+<div class="page" id="page-dashboard">
+  <div style="padding-top:72px">
+    <div class="container" style="padding-top:32px">
+      <div style="margin-bottom:32px">
+        <h1 style="font-family:'Fraunces',serif;font-size:32px;font-weight:900;color:var(--text);letter-spacing:-.5px">Welcome back, Rahul 👋</h1>
+        <p style="font-size:15px;color:var(--text2);margin-top:4px">Here's what's happening with your equipment today.</p>
+      </div>
+      <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <div class="sidebar">
+          <div class="sb-profile">
+            <div class="sb-avatar">R</div>
+            <div class="sb-name">Rahul Mehta</div>
+            <div class="sb-role">Ahmedabad, Gujarat</div>
+            <div class="sb-badge">⭐ Verified Owner</div>
+          </div>
+          <div class="sb-nav">
+            <div class="sb-item active"><span class="sb-item-ic">📊</span> Overview</div>
+            <div class="sb-item" onclick="toast('My Listings section')"><span class="sb-item-ic">🏷️</span> My Listings</div>
+            <div class="sb-item" onclick="toast('Bookings section')"><span class="sb-item-ic">📅</span> Bookings</div>
+            <div class="sb-item" onclick="toast('Earnings section')"><span class="sb-item-ic">💰</span> Earnings</div>
+            <div class="sb-item" onclick="toast('Messages section')"><span class="sb-item-ic">💬</span> Messages <span style="background:var(--primary);color:#fff;font-size:10px;padding:1px 6px;border-radius:100px;margin-left:auto">3</span></div>
+            <div class="sb-item" onclick="toast('Saved equipment')"><span class="sb-item-ic">♡</span> Saved</div>
+            <div class="sb-item" onclick="toast('Settings')"><span class="sb-item-ic">⚙️</span> Settings</div>
+            <div class="sb-item" onclick="showPage('home');setActive('home')" style="margin-top:8px;color:#EF4444"><span class="sb-item-ic">←</span> Sign Out</div>
+          </div>
+        </div>
+        <!-- Main Content -->
+        <div class="dash-content">
+          <div class="dash-stats">
+            <div class="ds-card">
+              <div class="ds-icon-wrap ds-blue">💰</div>
+              <div class="ds-val">₹28,400</div>
+              <div class="ds-lbl">Monthly Earnings</div>
+              <div class="ds-trend trend-up">▲ 18% vs last month</div>
+            </div>
+            <div class="ds-card">
+              <div class="ds-icon-wrap ds-teal">📦</div>
+              <div class="ds-val">3</div>
+              <div class="ds-lbl">Active Rentals</div>
+              <div class="ds-trend trend-up">▲ 1 new today</div>
+            </div>
+            <div class="ds-card">
+              <div class="ds-icon-wrap ds-amber">📅</div>
+              <div class="ds-val">5</div>
+              <div class="ds-lbl">Pending Requests</div>
+              <div class="ds-trend" style="color:var(--accent)">⚡ Action needed</div>
+            </div>
+            <div class="ds-card">
+              <div class="ds-icon-wrap ds-green">⭐</div>
+              <div class="ds-val">4.9</div>
+              <div class="ds-lbl">Overall Rating</div>
+              <div class="ds-trend trend-up">▲ 127 reviews</div>
+            </div>
+          </div>
+          <div class="dash-grid">
+            <div class="dash-card">
+              <div class="dash-card-title">Recent Bookings <a onclick="toast('All bookings')">View all →</a></div>
+              <div class="booking-list">
+                <div class="booking-item">
+                  <div class="booking-eq-img b1">🏗️</div>
+                  <div class="booking-info">
+                    <div class="booking-eq-name">Rotary Hammer Drill SDS+</div>
+                    <div class="booking-dates">Mar 10 – Mar 14, 2026 · Arjun P.</div>
+                  </div>
+                  <span class="booking-status bs-active">Active</span>
+                  <div class="booking-amount">₹1,800</div>
+                </div>
+                <div class="booking-item">
+                  <div class="booking-eq-img b2">📷</div>
+                  <div class="booking-info">
+                    <div class="booking-eq-name">Sony A7 IV Camera</div>
+                    <div class="booking-dates">Mar 12 – Mar 15, 2026 · Meera S.</div>
+                  </div>
+                  <span class="booking-status bs-pending">Pending</span>
+                  <div class="booking-amount">₹3,600</div>
+                </div>
+                <div class="booking-item">
+                  <div class="booking-eq-img b3">🎪</div>
+                  <div class="booking-info">
+                    <div class="booking-eq-name">PA Speaker System</div>
+                    <div class="booking-dates">Mar 5 – Mar 6, 2026 · Kiran D.</div>
+                  </div>
+                  <span class="booking-status bs-completed">Completed</span>
+                  <div class="booking-amount">₹5,000</div>
+                </div>
+              </div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-card-title">My Listings <a onclick="showPage('list');setActive('list')">+ Add</a></div>
+              <div class="eq-mini-list">
+                <div class="eq-mini-item">
+                  <div class="eq-mini-img em1">🏗️</div>
+                  <div><div class="eq-mini-name">Rotary Hammer Drill</div><div class="eq-mini-price">₹450/day</div></div>
+                  <span class="eq-mini-status ems-listed">Listed</span>
+                </div>
+                <div class="eq-mini-item">
+                  <div class="eq-mini-img em2">📷</div>
+                  <div><div class="eq-mini-name">Sony A7 IV Camera</div><div class="eq-mini-price">₹1,200/day</div></div>
+                  <span class="eq-mini-status ems-listed">Listed</span>
+                </div>
+                <div class="eq-mini-item">
+                  <div class="eq-mini-img em3">🎪</div>
+                  <div><div class="eq-mini-name">PA Speaker System</div><div class="eq-mini-price">₹2,500/day</div></div>
+                  <span class="eq-mini-status ems-listed">Listed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="dash-card" style="margin-bottom:0">
+            <div class="dash-card-title">Pending Requests (5) <a onclick="toast('All requests')">View all →</a></div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:16px;background:var(--accent-light);border:1px solid #FDE68A;border-radius:var(--r);flex-wrap:wrap;gap:12px">
+                <div>
+                  <div style="font-weight:600;font-size:14px;color:var(--text)">Priya S. wants to rent Sony A7 IV Camera</div>
+                  <div style="font-size:13px;color:var(--text2);margin-top:3px">Mar 18–20, 2026 · 3 days · ₹3,600</div>
+                </div>
+                <div style="display:flex;gap:8px">
+                  <button class="btn-teal" style="font-size:13px;padding:9px 18px" onclick="toast('Booking accepted! ✅')">Accept</button>
+                  <button class="btn-outline" style="font-size:13px;padding:9px 18px" onclick="toast('Booking declined')">Decline</button>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:16px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);flex-wrap:wrap;gap:12px">
+                <div>
+                  <div style="font-weight:600;font-size:14px;color:var(--text)">Dev M. wants to rent Rotary Hammer Drill</div>
+                  <div style="font-size:13px;color:var(--text2);margin-top:3px">Mar 20–22, 2026 · 2 days · ₹900</div>
+                </div>
+                <div style="display:flex;gap:8px">
+                  <button class="btn-teal" style="font-size:13px;padding:9px 18px" onclick="toast('Booking accepted! ✅')">Accept</button>
+                  <button class="btn-outline" style="font-size:13px;padding:9px 18px" onclick="toast('Booking declined')">Decline</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: SIGN IN
+═══════════════════════════════════════════ -->
+<div class="page" id="page-signin">
+  <div class="auth-wrap" style="padding-top:0;min-height:100vh">
+    <div class="auth-visual">
+      <div class="auth-visual-content">
+        <span class="auth-visual-icon">🔑</span>
+        <h2>Welcome Back to EquipShare</h2>
+        <p>Your equipment marketplace awaits. Sign in to manage listings, track bookings, and earn from your gear.</p>
+        <div class="auth-visual-stats">
+          <div class="av-stat"><div class="av-stat-num">12K+</div><div class="av-stat-lbl">Equipment Listed</div></div>
+          <div class="av-stat"><div class="av-stat-num">4.9★</div><div class="av-stat-lbl">Avg Rating</div></div>
+          <div class="av-stat"><div class="av-stat-num">50+</div><div class="av-stat-lbl">Cities</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-form-side">
+      <div class="auth-logo">
+        <div class="nav-logo" onclick="showPage('home');setActive('home')" style="cursor:pointer"><div class="logo-mark">E</div>EquipShare</div>
+      </div>
+      <h1 class="auth-h1">Sign in to your account</h1>
+      <p class="auth-sub">Don't have an account? <a onclick="showPage('signup')" style="color:var(--primary);font-weight:700;cursor:pointer">Create one free →</a></p>
+      <div class="social-logins">
+        <button class="social-login-btn" onclick="toast('Google sign-in coming soon!')">🌐 Google</button>
+        <button class="social-login-btn" onclick="toast('Facebook sign-in coming soon!')">📘 Facebook</button>
+      </div>
+      <div class="form-divider">or continue with email</div>
+      <div class="form-group">
+        <label class="form-lbl">Email Address</label>
+        <input class="form-input" type="email" placeholder="rahul@example.com"/>
+      </div>
+      <div class="form-group">
+        <label class="form-lbl">Password</label>
+        <input class="form-input" type="password" placeholder="Enter your password"/>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+        <label class="check-item"><div class="check-box checked">✓</div><span class="check-lbl" style="font-size:13px">Remember me</span></label>
+        <a style="font-size:13px;color:var(--primary);font-weight:600;cursor:pointer" onclick="toast('Password reset email sent!')">Forgot password?</a>
+      </div>
+      <button class="form-submit" onclick="showPage('dashboard');setActive('dashboard');toast('Welcome back, Rahul! 👋')">Sign In →</button>
+      <div class="auth-switch">New here? <a onclick="showPage('signup')">Create a free account</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: SIGN UP
+═══════════════════════════════════════════ -->
+<div class="page" id="page-signup">
+  <div class="auth-wrap" style="padding-top:0;min-height:100vh">
+    <div class="auth-visual" style="background:linear-gradient(135deg,var(--secondary),var(--primary))">
+      <div class="auth-visual-content">
+        <span class="auth-visual-icon">🚀</span>
+        <h2>Join the EquipShare Community</h2>
+        <p>Thousands of equipment owners and renters are already on EquipShare. Your turn to earn and save.</p>
+        <div class="auth-visual-stats">
+          <div class="av-stat"><div class="av-stat-num">Free</div><div class="av-stat-lbl">To join</div></div>
+          <div class="av-stat"><div class="av-stat-num">5 min</div><div class="av-stat-lbl">To list</div></div>
+          <div class="av-stat"><div class="av-stat-num">₹28K</div><div class="av-stat-lbl">Avg. earnings</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-form-side" style="overflow-y:auto;padding-top:100px;padding-bottom:40px">
+      <div class="auth-logo">
+        <div class="nav-logo" onclick="showPage('home');setActive('home')" style="cursor:pointer"><div class="logo-mark">E</div>EquipShare</div>
+      </div>
+      <h1 class="auth-h1">Create your account</h1>
+      <p class="auth-sub">Already have one? <a onclick="showPage('signin')" style="color:var(--primary);font-weight:700;cursor:pointer">Sign in →</a></p>
+      <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em">I want to:</div>
+      <div class="role-selector" id="roleSelector">
+        <div class="role-btn selected" onclick="selectRole(this)">
+          <div class="role-icon">🏷️</div>
+          <div class="role-label">List Equipment</div>
+          <div class="role-sub">Earn from my gear</div>
+        </div>
+        <div class="role-btn" onclick="selectRole(this)">
+          <div class="role-icon">🔍</div>
+          <div class="role-label">Rent Equipment</div>
+          <div class="role-sub">Find what I need</div>
+        </div>
+      </div>
+      <div class="social-logins">
+        <button class="social-login-btn" onclick="toast('Google sign-up coming soon!')">🌐 Google</button>
+        <button class="social-login-btn" onclick="toast('Facebook sign-up coming soon!')">📘 Facebook</button>
+      </div>
+      <div class="form-divider">or sign up with email</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-lbl">First Name</label>
+          <input class="form-input" placeholder="Rahul"/>
+        </div>
+        <div class="form-group">
+          <label class="form-lbl">Last Name</label>
+          <input class="form-input" placeholder="Mehta"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-lbl">Email Address</label>
+        <input class="form-input" type="email" placeholder="rahul@example.com"/>
+      </div>
+      <div class="form-group">
+        <label class="form-lbl">Phone Number</label>
+        <input class="form-input" placeholder="+91 98765 43210"/>
+      </div>
+      <div class="form-group">
+        <label class="form-lbl">Password</label>
+        <input class="form-input" type="password" placeholder="Create a strong password"/>
+      </div>
+      <div class="form-check">
+        <div class="form-check-box"></div>
+        <div class="form-check-lbl">I agree to the <a style="color:var(--primary);font-weight:600;cursor:pointer">Terms of Service</a> and <a style="color:var(--primary);font-weight:600;cursor:pointer">Privacy Policy</a></div>
+      </div>
+      <button class="form-submit" onclick="showPage('dashboard');setActive('dashboard');toast('🎉 Account created! Welcome to EquipShare!')">Create Free Account →</button>
+      <div class="auth-switch">Already have an account? <a onclick="showPage('signin')">Sign in</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════ PAGE NAVIGATION ════
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + id);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+    triggerAnimations();
+  }
+}
+function setActive(id) {
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const nl = document.getElementById('nl-' + id);
+  if (nl) nl.classList.add('active');
+}
+
+// ════ SCROLL ANIMATIONS ════
+function triggerAnimations() {
+  setTimeout(() => {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), 0);
+        }
+      });
+    }, {threshold: 0.08});
+    document.querySelectorAll('.page.active .fade-up').forEach(el => {
+      el.classList.remove('visible');
+      obs.observe(el);
+    });
+  }, 50);
+}
+triggerAnimations();
+
+// ════ NAV SCROLL ════
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ════ TOAST ════
+let toastTimer;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  const txt = document.getElementById('toast-msg');
+  txt.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+// ════ FLOATING ICONS ════
+const icons = ['🏗️','📷','🔧','🎪','💻','🚜','🎬','⚡','🔩','🎯','📡','🔬'];
+const container = document.getElementById('floatingIcons');
+if (container) {
+  icons.forEach((ic, i) => {
+    const el = document.createElement('div');
+    el.className = 'fi';
+    el.textContent = ic;
+    el.style.left = (5 + Math.random() * 90) + '%';
+    el.style.animationDuration = (12 + Math.random() * 16) + 's';
+    el.style.animationDelay = (Math.random() * 12) + 's';
+    el.style.fontSize = (20 + Math.random() * 20) + 'px';
+    container.appendChild(el);
+  });
+}
+
+// ════ FILTER CHIPS ════
+function toggleChip(el) {
+  el.classList.toggle('selected');
+}
+
+// ════ ROLE SELECTOR ════
+function selectRole(el) {
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// ════ WISHLIST TOGGLE ════
+document.addEventListener('click', (e) => {
+  if (e.target.classList.contains('eq-wish') || e.target.classList.contains('hv-wishlist')) {
+    const btn = e.target;
+    const isWished = btn.textContent === '♥';
+    btn.textContent = isWished ? '♡' : '♥';
+    btn.style.color = isWished ? '' : 'var(--primary)';
+  }
+});
+</script>
+</body>
+</html>
